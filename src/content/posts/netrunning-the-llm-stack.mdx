@@ -1,0 +1,46 @@
+---
+title: "Netrunning the LLM Stack: From Token Soup to Structured Thought"
+date: "2026-08-17"
+tags: ["llm", "systems", "typescript"]
+excerpt: "A netrunner's field notes on wiring LLMs into production without losing your mind — typed schemas, streaming, and the underrated art of failing loudly."
+cover: "/covers/post-llm-stack.svg"
+---
+
+> "The street finds its own uses for things." — William Gibson
+
+Most LLM tutorials stop at `chat.completions.create`. Cute. Out here in the
+real Net, you need **structured outputs**, **streaming**, and **failure modes
+that don't whisper**. This is how I ship.
+
+## 1. Treat the model as an untrusted I/O boundary
+
+Everything the model emits is user input until proven otherwise. Validate it,
+parse it, and never let it touch a SQL string unescaped. Use a schema library
+(`zod` is fine) and parse every response.
+
+```ts
+import { z } from "zod";
+
+const Dispatch = z.object({
+  intent: z.enum(["query", "mutate", "abort"]),
+  payload: z.record(z.unknown()),
+  confidence: z.number().min(0).max(1),
+});
+
+const result = Dispatch.parse(await callModel(prompt));
+```
+
+## 2. Stream, then render incrementally
+
+Latency perception is half the battle. Stream tokens to the UI the moment they
+arrive; render blocks as they close. The user sees motion, and motion reads as
+"the system is alive".
+
+## 3. Fail loudly, fail early
+
+A model that returns `null` silently is a landmine. Throw, log, surface the
+error in the HUD. Quiet bugs are how netrunners get flatlined.
+
+---
+
+Next dispatch: how to dial in evals without losing a week to vibe-checking.

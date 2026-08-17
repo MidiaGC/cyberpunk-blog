@@ -1,26 +1,342 @@
 @import "tailwindcss";
 
+/* ============================================================
+   CYBERPUNK 2077 DESIGN TOKENS
+   Semantic tokens referenced via Tailwind theme variables so the
+   palette is never hardcoded in components.
+   ============================================================ */
+@theme {
+  /* Surfaces */
+  --color-bg: #0d0d0f;
+  --color-bg-elevated: #141418;
+  --color-surface: #1a1a20;
+  --color-border: #2a2a33;
+
+  /* Text */
+  --color-fg: #e8e8ee;
+  --color-fg-muted: #9a9aa8;
+  --color-fg-dim: #6b6b78;
+
+  /* Accents */
+  --color-accent: #fcee0a;        /* electric yellow - primary */
+  --color-accent-hot: #ff003c;    /* hot magenta/pink */
+  --color-accent-cyan: #00f6ff;   /* cyan */
+
+  /* Status (HUD-style) */
+  --color-ok: #00f6ff;
+  --color-warn: #fcee0a;
+  --color-danger: #ff003c;
+
+  /* Fonts (wired from next/font in layout.tsx) */
+  --font-display: var(--font-chakra), "Chakra Petch", sans-serif;
+  --font-condensed: var(--font-rajdhani), "Rajdhani", sans-serif;
+  --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
+  --font-sans: var(--font-rajdhani), "Rajdhani", sans-serif;
+
+  /* Neon glow tokens (used sparingly) */
+  --shadow-neon-yellow: 0 0 0 1px var(--color-accent), 0 0 10px 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
+  --shadow-neon-cyan: 0 0 0 1px var(--color-accent-cyan), 0 0 12px 0 color-mix(in srgb, var(--color-accent-cyan) 55%, transparent);
+  --shadow-neon-hot: 0 0 0 1px var(--color-accent-hot), 0 0 14px 0 color-mix(in srgb, var(--color-accent-hot) 55%, transparent);
+
+  /* Clip-path angular cut */
+  --clip-corner: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  --clip-corner-sm: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: var(--color-bg);
+  --foreground: var(--color-fg);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* Accessible focus ring - high contrast neon */
+:focus-visible {
+  outline: 2px solid var(--color-accent-cyan);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   TYPOGRAPHY HELPERS
+   ============================================================ */
+.font-display { font-family: var(--font-display); }
+.font-condensed { font-family: var(--font-condensed); }
+.font-mono { font-family: var(--font-mono); }
+
+.text-glow-yellow { text-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 60%, transparent); }
+.text-glow-cyan { text-shadow: 0 0 8px color-mix(in srgb, var(--color-accent-cyan) 60%, transparent); }
+.text-glow-hot { text-shadow: 0 0 8px color-mix(in srgb, var(--color-accent-hot) 60%, transparent); }
+
+/* ============================================================
+   ANGULAR CLIP-PATH DIVIDERS
+   ============================================================ */
+.clip-corner { clip-path: var(--clip-corner); }
+.clip-corner-sm { clip-path: var(--clip-corner-sm); }
+
+.divider-diagonal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 36px));
+}
+.divider-diagonal-up {
+  clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%);
+}
+
+/* ============================================================
+   ANIMATED GRID + NOISE BACKGROUND
+   ============================================================ */
+.cyber-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--color-accent-cyan) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-accent-cyan) 8%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center center;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 75%);
+  animation: grid-pan 30s linear infinite;
+}
+
+@keyframes grid-pan {
+  from { background-position: 0 0; }
+  to { background-position: 48px 48px; }
+}
+
+.cyber-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+/* ============================================================
+   SCANLINES
+   ============================================================ */
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    color-mix(in srgb, var(--color-accent-cyan) 4%, transparent) 3px,
+    transparent 4px
+  );
+  opacity: 0.5;
+}
+
+/* ============================================================
+   GLITCH TEXT EFFECT (hover / reveal)
+   Uses pseudo-elements with data-text attribute.
+   ============================================================ */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.glitch:hover::before,
+.glitch:hover::after {
+  opacity: 1;
+}
+.glitch:hover::before {
+  color: var(--color-accent-hot);
+  animation: glitch-x 0.4s steps(2) infinite;
+  clip-path: inset(0 0 55% 0);
+}
+.glitch:hover::after {
+  color: var(--color-accent-cyan);
+  animation: glitch-x 0.4s steps(2) infinite reverse;
+  clip-path: inset(55% 0 0 0);
+}
+
+@keyframes glitch-x {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-2px, 1px); }
+  50%  { transform: translate(2px, -1px); }
+  75%  { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+
+/* Reveal variant - used on mount */
+.glitch-in::before,
+.glitch-in::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: glitch-reveal 0.9s steps(8) 1 forwards;
+  opacity: 0;
+}
+.glitch-in::before {
+  color: var(--color-accent-hot);
+  clip-path: inset(0 0 55% 0);
+}
+.glitch-in::after {
+  color: var(--color-accent-cyan);
+  clip-path: inset(55% 0 0 0);
+}
+
+@keyframes glitch-reveal {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  20%  { opacity: 0.9; transform: translate(-3px, 2px); }
+  40%  { opacity: 0.9; transform: translate(3px, -2px); }
+  60%  { opacity: 0.5; transform: translate(-2px, 1px); }
+  100% { opacity: 0; transform: translate(0, 0); }
+}
+
+/* ============================================================
+   HUD / TERMINAL METADATA READOUTS
+   ============================================================ */
+.hud-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-fg-muted);
+}
+
+.hud-bracket {
+  font-family: var(--font-mono);
+  color: var(--color-accent);
+}
+
+.neon-border-hover {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.neon-border-hover:hover {
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-neon-yellow);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   MDX PROSE (cyberpunk theme, no @tailwindcss/typography dep)
+   ============================================================ */
+.prose-cyber { line-height: 1.7; }
+.prose-cyber h1,
+.prose-cyber h2,
+.prose-cyber h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-fg);
+  letter-spacing: 0.02em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-cyber h2 {
+  font-size: 1.6rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.prose-cyber h2::before { content: "// "; color: var(--color-accent); }
+.prose-cyber h3 { font-size: 1.25rem; color: var(--color-accent-cyan); }
+.prose-cyber p { margin: 1rem 0; }
+.prose-cyber a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+.prose-cyber a:hover { text-decoration-color: var(--color-accent); }
+.prose-cyber strong { color: var(--color-fg); font-weight: 700; }
+.prose-cyber em { color: var(--color-accent-cyan); font-style: normal; }
+.prose-cyber code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--color-border);
+}
+.prose-cyber pre {
+  font-family: var(--font-mono);
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border);
+  border-left: 2px solid var(--color-accent);
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose-cyber pre code {
+  background: transparent;
+  border: none;
+  color: var(--color-fg);
+  padding: 0;
+}
+.prose-cyber blockquote {
+  border-left: 3px solid var(--color-accent-hot);
+  background: color-mix(in srgb, var(--color-accent-hot) 8%, transparent);
+  padding: 0.75rem 1.25rem;
+  margin: 1.25rem 0;
+  color: var(--color-fg-muted);
+  font-style: italic;
+}
+.prose-cyber ul,
+.prose-cyber ol { margin: 1rem 0; padding-left: 1.5rem; }
+.prose-cyber ul { list-style: none; }
+.prose-cyber ul li {
+  position: relative;
+  margin: 0.4rem 0;
+}
+.prose-cyber ul li::before {
+  content: "›";
+  color: var(--color-accent);
+  position: absolute;
+  left: -1.1rem;
+  font-family: var(--font-mono);
+}
+.prose-cyber ol { list-style: decimal; color: var(--color-fg); }
+.prose-cyber ol li { margin: 0.4rem 0; padding-left: 0.25rem; }
+.prose-cyber ol li::marker { color: var(--color-accent); font-family: var(--font-mono); }
+.prose-cyber hr {
+  border: none;
+  border-top: 1px solid var(--color-border);
+  margin: 2rem 0;
+}
+.prose-cyber img { max-width: 100%; height: auto; }
+
+/* ============================================================
+   REDUCED MOTION FALLBACKS
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .cyber-grid { animation: none; }
+  .glitch:hover::before,
+  .glitch:hover::after { opacity: 0; }
+  .glitch-in::before,
+  .glitch-in::after { animation: none; opacity: 0; }
 }

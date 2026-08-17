@@ -1,0 +1,36 @@
+---
+title: "The Edge Is the Center: Why I Moved Everything to the CDN Boundary"
+date: "2026-08-17"
+tags: ["edge", "nextjs", "performance"]
+excerpt: "A dispatch from the edge runtime: cold starts are dead, the database is the new bottleneck, and your region-pinned server is nostalgia."
+cover: "/covers/post-edge-runtime.svg"
+---
+
+I moved the whole stack to the edge. Latency dropped 80%. Here's what broke,
+what didn't, and whether you should follow.
+
+## The pitch
+
+Edge runtimes (Vercel, Cloudflare Workers, Deno Deploy) put your code in
+~300 cities. A user in Tokyo hits your route in under 20ms instead of waiting
+for a server in us-east-1 to wake up.
+
+## What breaks
+
+- **Long-running anything.** The edge is request-scoped and CPU-capped. Move
+  heavy jobs to a queue.
+- **Your favorite ORM.** Many assume long-lived connections. Switch to an
+  HTTP/edge-compatible data layer (PlanetScale, Turso, Neon's edge driver).
+- **Node APIs.** `fs`, `Buffer` (mostly), some crypto. The edge runtime is
+  web-standard-flavored.
+
+## What you gain
+
+- Cold starts measured in *milliseconds*, not seconds.
+- Free geo-distribution. Your auth check runs next to the user.
+- A forcing function: your code gets stateless, or it gets gone.
+
+## Should you?
+
+If your bottleneck is compute, no. If your bottleneck is *distance and
+latency*, absolutely. Most consumer apps are the second kind.

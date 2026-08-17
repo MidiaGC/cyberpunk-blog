@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Scanline HUD panel">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#1a1a20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <g stroke="#00f6ff" stroke-opacity="0.15" stroke-width="1">
+    <line x1="0" y1="0" x2="1200" y2="675"/>
+    <line x1="1200" y1="0" x2="0" y2="675"/>
+  </g>
+  <g fill="none" stroke="#fcee0a" stroke-width="3" opacity="0.95">
+    <path d="M80 80 L1120 80 L1120 595 L80 595 Z"/>
+    <path d="M80 80 L120 80 M80 80 L80 120"/>
+    <path d="M1120 595 L1080 595 M1120 595 L1120 555"/>
+  </g>
+  <g stroke="#ff003c" stroke-width="2" opacity="0.8">
+    <line x1="200" y1="300" x2="1000" y2="300"/>
+    <line x1="200" y1="380" x2="760" y2="380"/>
+  </g>
+  <g fill="#00f6ff" font-family="monospace" font-size="22" letter-spacing="3" opacity="0.85">
+    <text x="200" y="220">RENDER://READY</text>
+    <text x="200" y="340" fill="#fcee0a">SCANLINE://ACTIVE"</text>
+    <text x="200" y="420" fill="#9a9aa8">MOTION="RESPECTED"</text>
+  </g>
+  <text x="64" y="640" font-family="monospace" font-size="20" fill="#9a9aa8" letter-spacing="4">//HUD/01</text>
+</svg>

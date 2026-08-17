@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Edge node map">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d0d0f"/>
+      <stop offset="1" stop-color="#141418"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <g fill="#00f6ff" opacity="0.9">
+    <circle cx="180" cy="180" r="6"/><circle cx="420" cy="120" r="6"/><circle cx="700" cy="220" r="6"/>
+    <circle cx="980" cy="160" r="6"/><circle cx="260" cy="420" r="6"/><circle cx="560" cy="480" r="6"/>
+    <circle cx="860" cy="460" r="6"/><circle cx="1080" cy="520" r="6"/><circle cx="380" cy="560" r="6"/>
+  </g>
+  <g stroke="#fcee0a" stroke-width="1.5" opacity="0.4" fill="none">
+    <path d="M180 180 L420 120 L700 220 L980 160 M260 420 L560 480 L860 460 L1080 520"/>
+    <path d="M180 180 L260 420 M420 120 L560 480 M700 220 L860 460"/>
+  </g>
+  <g stroke="#ff003c" stroke-width="2" opacity="0.8">
+    <circle cx="560" cy="480" r="14" fill="none"/>
+    <circle cx="560" cy="480" r="26" fill="none" opacity="0.5"/>
+  </g>
+  <text x="64" y="640" font-family="monospace" font-size="20" fill="#9a9aa8" letter-spacing="4">//EDGE.MAP</text>
+</svg>

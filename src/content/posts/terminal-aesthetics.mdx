@@ -1,0 +1,44 @@
+---
+title: "Terminal Aesthetics: Building a Cyberpunk UI That Doesn't Suck"
+date: "2026-08-17"
+tags: ["design", "css", "framer-motion"]
+excerpt: "Neon is not a personality. A field guide to building HUD interfaces that feel alive without nuking your Lighthouse score or your users' vestibular system."
+cover: "/covers/post-terminal-aesthetics.svg"
+---
+
+A cyberpunk aesthetic is easy to fake and hard to do right. Here's the
+difference between *Vibe™* and *actually usable*.
+
+## Restraint is the secret sauce
+
+- **One** primary accent. The yellow does the heavy lifting; magenta and cyan
+  are spices, not the meal.
+- Glow on **interactive** elements only. Glowing body copy is unreadable and
+  tanks contrast.
+- Respect `prefers-reduced-motion`. Glitch effects are vestibular hazards for
+  some users — gate them.
+
+## Performance: animations that don't tank CLS
+
+1. Avoid animating `width`/`height`/`top`/`left`. Animate `transform` and
+   `opacity` only.
+2. Reserve space for cover images (aspect-ratio box) so cards don't jump.
+3. Use `content-visibility: auto` on long post lists.
+
+```css
+.post-card { content-visibility: auto; contain-intrinsic-size: 0 420px; }
+```
+
+## The HUD readout trick
+
+Style dates, tags, and reading time like terminal metadata — monospace, all
+caps, letter-spaced. It costs nothing and reads instantly as "this is a
+machine talking".
+
+```tsx
+<time className="hud-label" dateTime={post.date}>
+  {formatDateStamp(post.date)}
+</time>
+```
+
+That's the whole trick. Go build something that hums.
